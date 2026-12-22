@@ -1,0 +1,2523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ФОРМА — Архитектурное бюро</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F7;
+      --surface: #FFFFFF;
+      --cocoa-soft: #EAE0D9;
+      --cocoa-mid: #D8C7BC;
+      --cocoa-deep: #BFA89A;
+      --blue-mist: #E7EEF2;
+      --blue-line: #C5D3DB;
+      --blush: #F4E8E5;
+      --blush-mid: #E6D3CE;
+      --chocolate: #3E261D;
+      --chocolate-hover: #523428;
+      --chocolate-deep: #2F1D16;
+      --footer-bg: #331F18;
+      --espresso: #594339;
+      --muted: #7C665B;
+      --line: #D5CBC3;
+      --line-strong: #3E261D;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--chocolate-deep);
+      font-family: var(--font-sans);
+      overflow-x: clip;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--chocolate-deep);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+      background: transparent;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--chocolate);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--chocolate);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-dark {
+      background: var(--chocolate);
+      color: var(--bg);
+      border-color: var(--chocolate);
+    }
+
+    .btn-dark:hover {
+      background: var(--chocolate-hover);
+      border-color: var(--chocolate-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--chocolate-deep);
+      border-color: var(--chocolate);
+    }
+
+    .btn-outline:hover {
+      background: var(--chocolate);
+      color: var(--bg);
+    }
+
+    .btn-soft {
+      background: var(--surface);
+      color: var(--chocolate-deep);
+      border-color: var(--line);
+    }
+
+    .btn-soft:hover {
+      border-color: var(--chocolate);
+      background: var(--cocoa-soft);
+    }
+
+    /* HEADER */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(250, 249, 247, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      padding: 0 40px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-word {
+      font-family: var(--font-serif);
+      font-size: 31px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--chocolate-deep);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      line-height: 1.3;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-left: 1px solid var(--line);
+      padding-left: 12px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.18s ease;
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--chocolate);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+    }
+
+    .nav a:hover {
+      color: var(--chocolate-deep);
+    }
+
+    .nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-phone {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--espresso);
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
+    .header-phone:hover {
+      color: var(--chocolate-deep);
+    }
+
+    .header-cta {
+      padding: 10px 20px;
+    }
+
+    .burger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      align-items: center;
+      justify-content: center;
+      color: var(--chocolate-deep);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+      padding: 12px 20px 24px;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-serif);
+      font-size: 24px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--chocolate-deep);
+    }
+
+    .mobile-menu .mobile-phone {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+      border-bottom: none;
+      padding-top: 16px;
+    }
+
+    /* HERO */
+    .hero {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-height: clamp(560px, calc(100svh - 76px), 780px);
+    }
+
+    .hero-left {
+      background: var(--cocoa-soft);
+      border-right: 1px solid var(--line);
+      padding: 48px 56px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 36px;
+      min-width: 0;
+    }
+
+    .hero-body {
+      margin: auto 0;
+      max-width: 540px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(44px, 5.2vw, 76px);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: var(--chocolate-deep);
+      margin: 22px 0 24px;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--espresso);
+      max-width: 440px;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hero-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--chocolate-deep);
+      border-bottom: 1px solid var(--chocolate);
+      padding-bottom: 3px;
+      transition: opacity 0.18s ease;
+    }
+
+    .hero-link:hover {
+      opacity: 0.65;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(62, 38, 29, 0.14);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-right {
+      background: var(--bg);
+      padding: 36px 40px;
+      display: flex;
+      min-width: 0;
+    }
+
+    .hero-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 440px;
+      overflow: hidden;
+      background: var(--cocoa-soft);
+      border: 1px solid var(--line);
+    }
+
+    .hero-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
+    }
+
+    /* SECTION COMMON */
+    .section {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-inner {
+      padding: 76px 40px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 3.8vw, 50px);
+      font-weight: 400;
+      line-height: 1.02;
+      text-transform: uppercase;
+      color: var(--chocolate-deep);
+      margin-top: 10px;
+    }
+
+    .section-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* PROJECTS */
+    .projects-section {
+      background: var(--bg);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-tab {
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      transition: all 0.18s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--chocolate);
+      background: var(--cocoa-soft);
+    }
+
+    .filter-tab.active {
+      background: var(--chocolate);
+      color: var(--bg);
+      border-color: var(--chocolate);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px 26px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .project-media-wrap {
+      padding: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: border-color 0.22s ease;
+    }
+
+    .project-card:hover .project-media-wrap {
+      border-color: var(--chocolate);
+    }
+
+    .project-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--cocoa-soft);
+    }
+
+    .project-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-card:hover .project-media img {
+      transform: scale(1.045);
+    }
+
+    .project-info {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 2px 0;
+    }
+
+    .project-text {
+      min-width: 0;
+    }
+
+    .project-title {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--chocolate-deep);
+      line-height: 1.35;
+    }
+
+    .project-city {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .area-badge {
+      flex-shrink: 0;
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--chocolate-deep);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .area-badge.cocoa {
+      background: var(--cocoa-soft);
+      border-color: var(--cocoa-mid);
+    }
+
+    .area-badge.blue {
+      background: var(--blue-mist);
+      border-color: var(--blue-line);
+    }
+
+    .area-badge.blush {
+      background: var(--blush);
+      border-color: var(--blush-mid);
+    }
+
+    /* BEFORE / AFTER */
+    .ba-section {
+      background: var(--blue-mist);
+    }
+
+    .ba-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ba-preset {
+      padding: 8px 14px;
+      border: 1px solid var(--blue-line);
+      background: rgba(255, 255, 255, 0.72);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--chocolate-deep);
+      transition: all 0.18s ease;
+    }
+
+    .ba-preset:hover,
+    .ba-preset.active {
+      background: var(--chocolate);
+      color: var(--bg);
+      border-color: var(--chocolate);
+    }
+
+    .ba-frame {
+      padding: 10px;
+      background: var(--surface);
+      border: 1px solid var(--blue-line);
+    }
+
+    .ba-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 7.2;
+      min-height: 300px;
+      max-height: 540px;
+      overflow: hidden;
+      background: var(--cocoa-soft);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+
+    .ba-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .ba-after-layer {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 50%);
+      pointer-events: none;
+    }
+
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      margin-left: -1px;
+      background: var(--bg);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--cocoa-deep);
+      border: 2px solid var(--bg);
+      color: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 5;
+      box-shadow: 0 2px 10px rgba(47, 29, 22, 0.2);
+    }
+
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 6;
+      margin: 0;
+      touch-action: none;
+    }
+
+    .ba-label {
+      position: absolute;
+      bottom: 18px;
+      z-index: 3;
+      padding: 6px 14px;
+      background: rgba(250, 249, 247, 0.94);
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--chocolate-deep);
+      pointer-events: none;
+    }
+
+    .ba-label.before {
+      left: 18px;
+    }
+
+    .ba-label.after {
+      right: 18px;
+    }
+
+    .ba-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--blue-line);
+      border: 1px solid var(--blue-line);
+      border-top: none;
+    }
+
+    .ba-meta-item {
+      background: rgba(250, 249, 247, 0.85);
+      padding: 16px 20px;
+      min-width: 0;
+    }
+
+    .ba-meta-item span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .ba-meta-item strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--chocolate-deep);
+      margin-top: 4px;
+    }
+
+    /* PROCESS */
+    .process-section {
+      background: var(--bg);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .process-step {
+      background: var(--bg);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+      transition: background 0.2s ease;
+    }
+
+    .process-step:hover {
+      background: var(--cocoa-soft);
+    }
+
+    .process-num {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      line-height: 1;
+      color: var(--cocoa-deep);
+    }
+
+    .process-step h3 {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--chocolate-deep);
+    }
+
+    .process-step p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--espresso);
+    }
+
+    .process-term {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ESTIMATE QUIZ */
+    .estimate-section {
+      background: var(--blush);
+      border-bottom: none;
+    }
+
+    .estimate-strip {
+      padding: 36px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .estimate-strip-left {
+      max-width: 480px;
+      min-width: 0;
+    }
+
+    .estimate-strip-title {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--chocolate-deep);
+      margin-top: 6px;
+    }
+
+    .estimate-strip-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .type-btn {
+      padding: 12px 20px;
+      border: 1px solid var(--blush-mid);
+      background: rgba(255, 255, 255, 0.72);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--chocolate-deep);
+      transition: all 0.18s ease;
+    }
+
+    .type-btn:hover {
+      border-color: var(--chocolate);
+      background: var(--surface);
+    }
+
+    .type-btn.active {
+      background: var(--chocolate);
+      color: var(--bg);
+      border-color: var(--chocolate);
+    }
+
+    .quiz-panel {
+      display: none;
+      padding: 0 40px 56px;
+    }
+
+    .quiz-panel.open {
+      display: block;
+    }
+
+    .quiz-box {
+      background: var(--bg);
+      border: 1px solid var(--chocolate);
+      padding: 36px;
+    }
+
+    .quiz-progress {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    .quiz-steps-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quiz-dot {
+      padding: 5px 12px;
+      border: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .quiz-dot.active {
+      background: var(--chocolate);
+      color: var(--bg);
+      border-color: var(--chocolate);
+    }
+
+    .quiz-dot.done {
+      background: var(--cocoa-soft);
+      color: var(--chocolate-deep);
+      border-color: var(--cocoa-deep);
+    }
+
+    .quiz-step {
+      display: none;
+    }
+
+    .quiz-step.active {
+      display: block;
+    }
+
+    .quiz-step-title {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 2.8vw, 36px);
+      font-weight: 400;
+      text-transform: uppercase;
+      color: var(--chocolate-deep);
+      margin-bottom: 22px;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .quiz-options-grid.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .option-card {
+      text-align: left;
+      padding: 20px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .option-card:hover {
+      border-color: var(--chocolate);
+      background: var(--cocoa-soft);
+    }
+
+    .option-card.active {
+      border-color: var(--chocolate);
+      background: var(--cocoa-soft);
+      box-shadow: inset 0 0 0 1px var(--chocolate);
+    }
+
+    .option-card strong {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--chocolate-deep);
+    }
+
+    .option-card span {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .palette-mini {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .palette-mini i {
+      display: block;
+      width: 22px;
+      height: 12px;
+      border: 1px solid rgba(47, 29, 22, 0.25);
+    }
+
+    .area-control {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .range-input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: var(--chocolate);
+      cursor: pointer;
+    }
+
+    .range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--chocolate);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--chocolate);
+    }
+
+    .range-input::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--chocolate);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--chocolate);
+    }
+
+    .field {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--chocolate-deep);
+      transition: border-color 0.18s ease;
+    }
+
+    .field:focus {
+      border-color: var(--chocolate);
+    }
+
+    .area-num-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding-right: 12px;
+    }
+
+    .area-num-wrap input {
+      border: none;
+      width: 100%;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--chocolate-deep);
+      min-width: 0;
+    }
+
+    .area-num-wrap span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .result-summary {
+      background: var(--cocoa-soft);
+      border: 1px solid var(--cocoa-mid);
+      padding: 28px;
+      min-width: 0;
+    }
+
+    .result-price {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 3.6vw, 44px);
+      line-height: 1.05;
+      color: var(--chocolate-deep);
+      margin: 10px 0 6px;
+    }
+
+    .result-sub {
+      font-size: 13px;
+      color: var(--espresso);
+      margin-bottom: 20px;
+    }
+
+    .result-rows {
+      border-top: 1px solid var(--cocoa-mid);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .result-row span {
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .result-row strong {
+      color: var(--chocolate-deep);
+      text-align: right;
+    }
+
+    .lead-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .lead-form label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .form-msg {
+      display: none;
+      padding: 12px 14px;
+      background: var(--blue-mist);
+      border: 1px solid var(--blue-line);
+      font-size: 13px;
+      color: var(--chocolate-deep);
+    }
+
+    .form-msg.error {
+      background: var(--blush);
+      border-color: var(--chocolate);
+    }
+
+    .form-msg.show {
+      display: block;
+    }
+
+    .quiz-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--footer-bg);
+      color: var(--bg);
+      padding: 44px 40px 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 28px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      color: var(--bg);
+    }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cocoa-mid);
+      margin-top: 8px;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .footer-nav a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cocoa-soft);
+      transition: color 0.18s ease;
+    }
+
+    .footer-nav a:hover {
+      color: var(--blush);
+    }
+
+    .footer-contacts {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      line-height: 1.85;
+      text-transform: uppercase;
+      color: var(--cocoa-soft);
+    }
+
+    .footer-contacts a:hover {
+      color: var(--blush);
+    }
+
+    .footer-bottom {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(234, 224, 217, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--cocoa-mid);
+    }
+
+    /* MODAL */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(47, 29, 22, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      position: relative;
+      width: 100%;
+      max-width: 940px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--chocolate);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      width: 38px;
+      height: 38px;
+      background: var(--bg);
+      border: 1px solid var(--chocolate);
+      color: var(--chocolate-deep);
+      font-family: var(--font-mono);
+      font-size: 20px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--chocolate);
+      color: var(--bg);
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+
+    .modal-photo {
+      position: relative;
+      min-height: 420px;
+      background: var(--cocoa-soft);
+      border-right: 1px solid var(--line);
+    }
+
+    .modal-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-info {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .modal-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .modal-spec {
+      background: var(--surface);
+      padding: 12px 14px;
+      min-width: 0;
+    }
+
+    .modal-spec span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .modal-spec strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--chocolate-deep);
+      margin-top: 3px;
+    }
+
+    .materials-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--espresso);
+    }
+
+    .mat-chip i {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      border: 1px solid rgba(47, 29, 22, 0.25);
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 20px);
+      z-index: 220;
+      background: var(--footer-bg);
+      color: var(--bg);
+      border: 1px solid var(--cocoa-mid);
+      padding: 12px 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1080px) {
+      .header-inner {
+        padding: 0 24px;
+      }
+      .header-phone {
+        display: none;
+      }
+      .hero-left {
+        padding: 40px 32px 30px;
+      }
+      .hero-right {
+        padding: 28px 24px;
+      }
+      .section-inner {
+        padding: 60px 24px;
+      }
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .quiz-options-grid.cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .estimate-strip {
+        padding: 32px 24px;
+      }
+      .quiz-panel {
+        padding: 0 24px 44px;
+      }
+      .footer {
+        padding: 40px 24px 24px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav,
+      .header-cta {
+        display: none;
+      }
+      .burger {
+        display: inline-flex;
+      }
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: auto;
+      }
+      .hero-left {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 40px 24px 32px;
+      }
+      .hero-right {
+        padding: 24px;
+      }
+      .hero-frame {
+        min-height: 360px;
+        aspect-ratio: 4 / 3;
+      }
+      .ba-meta {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .quiz-options-grid,
+      .result-grid,
+      .modal-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .modal-photo {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        min-height: 280px;
+      }
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: left;
+      }
+      .footer-nav {
+        justify-content: flex-start;
+      }
+      .footer-contacts {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner {
+        height: 64px;
+        padding: 0 18px;
+      }
+      .brand-word {
+        font-size: 26px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .hero-left {
+        padding: 32px 18px 24px;
+      }
+      .hero-right {
+        padding: 18px;
+      }
+      .hero-frame {
+        min-height: 260px;
+      }
+      .section-inner {
+        padding: 48px 18px;
+      }
+      .projects-grid,
+      .process-grid,
+      .quiz-options-grid.cols-4 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ba-stage {
+        min-height: 240px;
+        aspect-ratio: 4 / 3;
+      }
+      .ba-handle {
+        width: 42px;
+        height: 42px;
+      }
+      .estimate-strip {
+        padding: 28px 18px;
+      }
+      .estimate-strip-actions {
+        width: 100%;
+      }
+      .type-btn {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 11px 12px;
+      }
+      .estimate-strip-actions .btn {
+        width: 100%;
+      }
+      .quiz-panel {
+        padding: 0 18px 36px;
+      }
+      .quiz-box {
+        padding: 22px 18px;
+      }
+      .area-control {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .result-summary {
+        padding: 20px;
+      }
+      .modal-info {
+        padding: 24px 18px;
+      }
+      .footer {
+        padding: 36px 18px 24px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner container">
+      <a href="#top" class="brand" aria-label="ФОРМА — на главную">
+        <span class="brand-word">ФОРМА</span>
+        <span class="brand-sub">Архитектурное<br />бюро</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#projects">Проекты</a>
+        <a href="#before-after">До / после</a>
+        <a href="#process">Процесс</a>
+        <a href="#estimate">Смета</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="tel:+74950000000" class="header-phone">+7 (495) 000-00-00</a>
+        <a href="#estimate" class="btn btn-outline header-cta" id="headerEstimateBtn">Смета</a>
+        <button class="burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#projects">Проекты</a>
+      <a href="#before-after">До / после</a>
+      <a href="#process">Процесс</a>
+      <a href="#estimate">Рассчитать смету</a>
+      <a href="tel:+74950000000" class="mobile-phone">+7 (495) 000-00-00</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid container">
+      <div class="hero-left">
+        <div class="hero-body">
+          <span class="kicker">01 / Архитектурное бюро</span>
+          <h1 class="hero-title">Пространство<br />для жизни</h1>
+          <p class="hero-desc">
+            Создаём вневременные интерьеры, где архитектурная точность встречается с тёплым орехом, спокойной пастелью и мягким естественным светом.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-dark" type="button" id="heroEstimateBtn">Рассчитать смету</button>
+            <a href="#projects" class="hero-link">Смотреть проекты →</a>
+          </div>
+        </div>
+
+        <div class="hero-meta">
+          <span>Бюро ФОРМА // 2026</span>
+          <span>Москва · Санкт-Петербург</span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-frame">
+          <img
+            src="https://images.pexels.com/photos/32631105/pexels-photo-32631105.jpeg?cs=srgb&dl=pexels-pu-ca-adryan-163345030-32631105.jpg&fm=jpg"
+            alt="Минималистичная гостиная в шоколадных и фарфоровых тонах"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section projects-section" id="projects">
+    <div class="section-inner container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">02 / Избранные проекты</span>
+          <h2 class="section-title">Избранные проекты</h2>
+          <p class="section-sub">Архив реализованных объектов</p>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Фильтр проектов">
+          <button class="filter-tab active" data-filter="all" type="button">Все (6)</button>
+          <button class="filter-tab" data-filter="apartment" type="button">Квартиры</button>
+          <button class="filter-tab" data-filter="house" type="button">Дома</button>
+          <button class="filter-tab" data-filter="office" type="button">Офисы</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section class="section ba-section" id="before-after">
+    <div class="section-inner container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">03 / До / после</span>
+          <h2 class="section-title">До / после</h2>
+          <p class="section-sub">Трансформация пространства — потяните бегунок</p>
+        </div>
+
+        <div class="ba-controls" aria-label="Положение шторки">
+          <button class="ba-preset" data-pos="100" type="button">Только до</button>
+          <button class="ba-preset active" data-pos="50" type="button">50 / 50</button>
+          <button class="ba-preset" data-pos="0" type="button">Только после</button>
+        </div>
+      </div>
+
+      <div class="ba-frame">
+        <div class="ba-stage" id="baStage">
+          <img
+            class="ba-img"
+            src="https://images.pexels.com/photos/15798784/pexels-photo-15798784/free-photo-of-interior-of-a-room-under-renovation.jpeg?auto=compress&w=1260&h=750&dpr=1"
+            alt="Интерьер квартиры до ремонта — бетонная отделка"
+            loading="lazy"
+          />
+          <div class="ba-after-layer" id="baAfterLayer">
+            <img
+              class="ba-img"
+              src="https://images.pexels.com/photos/20337840/pexels-photo-20337840/free-photo-of-view-of-a-loft-style-living-room-with-a-brown-leather-sofa.jpeg?auto=compress&w=1260&h=750&dpr=1"
+              alt="Готовая гостиная после ремонта с шоколадным диваном"
+              loading="lazy"
+            />
+          </div>
+
+          <span class="ba-label before">До</span>
+          <span class="ba-label after">После</span>
+
+          <div class="ba-divider" id="baDivider"></div>
+          <div class="ba-handle" id="baHandle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polyline points="9 18 3 12 9 6"></polyline>
+              <polyline points="15 6 21 12 15 18"></polyline>
+            </svg>
+          </div>
+
+          <input
+            class="ba-range"
+            id="baRange"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Сравнение интерьера до и после ремонта"
+          />
+        </div>
+      </div>
+
+      <div class="ba-meta">
+        <div class="ba-meta-item">
+          <span>Объект</span>
+          <strong>Квартира-лофт · 112 м²</strong>
+        </div>
+        <div class="ba-meta-item">
+          <span>Срок реализации</span>
+          <strong>4,5 месяца под ключ</strong>
+        </div>
+        <div class="ba-meta-item">
+          <span>Ключевые материалы</span>
+          <strong>Штукатурка, орех, кожа коньяк</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section process-section" id="process">
+    <div class="section-inner container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">04 / Процесс</span>
+          <h2 class="section-title">Как мы работаем</h2>
+          <p class="section-sub">От обмера бетонной коробки до расстановки мебели</p>
+        </div>
+      </div>
+
+      <div class="process-grid">
+        <article class="process-step">
+          <div class="process-num">01</div>
+          <h3>Обмеры и концепт</h3>
+          <p>Снимаем точные размеры, разбираем сценарии жизни и собираем мудборд с реальными образцами камня, дерева и текстиля.</p>
+          <span class="process-term">1–2 недели</span>
+        </article>
+        <article class="process-step">
+          <div class="process-num">02</div>
+          <h3>3D-визуализация</h3>
+          <p>Показываем свет, пропорции и оттенки каждого помещения до начала стройки — с понятной привязкой к бюджету.</p>
+          <span class="process-term">3–4 недели</span>
+        </article>
+        <article class="process-step">
+          <div class="process-num">03</div>
+          <h3>Рабочие чертежи</h3>
+          <p>Готовим комплект документации для строителей: электрика, сантехника, свет, развёртки стен и заказные изделия.</p>
+          <span class="process-term">2–3 недели</span>
+        </article>
+        <article class="process-step">
+          <div class="process-num">04</div>
+          <h3>Авторский надзор</h3>
+          <p>Выезжаем на объект, согласуем выкрасы, комплектуем мебель и доводим проект до чистого заселения.</p>
+          <span class="process-term">Весь цикл ремонта</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTIMATE QUIZ -->
+  <section class="section estimate-section" id="estimate">
+    <div class="container">
+      <div class="estimate-strip">
+        <div class="estimate-strip-left">
+          <span class="kicker">05 / Расчёт сметы</span>
+          <p class="estimate-strip-title">Выберите тип вашего объекта для предварительного расчёта сметы:</p>
+        </div>
+
+        <div class="estimate-strip-actions">
+          <button class="type-btn active" data-quick-type="apartment" type="button">Квартира</button>
+          <button class="type-btn" data-quick-type="house" type="button">Дом</button>
+          <button class="type-btn" data-quick-type="office" type="button">Офис</button>
+          <button class="btn btn-outline" id="startQuizBtn" type="button">Начать расчёт →</button>
+        </div>
+      </div>
+
+      <div class="quiz-panel" id="quizPanel">
+        <div class="quiz-box">
+          <div class="quiz-progress">
+            <span class="kicker" id="quizStepCounter">Шаг 1 из 4</span>
+            <div class="quiz-steps-nav" aria-hidden="true">
+              <span class="quiz-dot active" data-dot="1">01 Тип</span>
+              <span class="quiz-dot" data-dot="2">02 Площадь</span>
+              <span class="quiz-dot" data-dot="3">03 Палитра</span>
+              <span class="quiz-dot" data-dot="4">04 Смета</span>
+            </div>
+          </div>
+
+          <!-- STEP 1 -->
+          <div class="quiz-step active" data-step="1">
+            <h3 class="quiz-step-title">Какое пространство проектируем?</h3>
+            <div class="quiz-options-grid">
+              <button class="option-card active" data-quiz-type="apartment" type="button">
+                <strong>Квартира</strong>
+                <span>Новостройка, вторичка или апартаменты. Перепланировка и зонирование.</span>
+              </button>
+              <button class="option-card" data-quiz-type="house" type="button">
+                <strong>Загородный дом</strong>
+                <span>Коттедж или таунхаус: гостиная со вторым светом, спальни, террасы.</span>
+              </button>
+              <button class="option-card" data-quiz-type="office" type="button">
+                <strong>Офис / студия</strong>
+                <span>Рабочие пространства, шоурумы, переговорные и лаунж-зоны.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="quiz-step" data-step="2">
+            <h3 class="quiz-step-title">Укажите площадь и формат работы</h3>
+            <div class="area-control">
+              <div>
+                <input class="range-input" id="areaRange" type="range" min="30" max="350" value="94" aria-label="Площадь в квадратных метрах" />
+                <div class="mono" style="display:flex; justify-content:space-between; font-size:10px; color:var(--muted); margin-top:8px;">
+                  <span>30 м²</span>
+                  <span>180 м²</span>
+                  <span>350 м²</span>
+                </div>
+              </div>
+              <div class="area-num-wrap">
+                <input id="areaInput" type="number" min="30" max="350" value="94" aria-label="Площадь числом" />
+                <span>М²</span>
+              </div>
+            </div>
+
+            <div class="quiz-options-grid">
+              <button class="option-card" data-quiz-package="base" type="button">
+                <strong>Базовый проект</strong>
+                <span>Планировка, концепт и ключевые чертежи · 4 200 ₽ / м²</span>
+              </button>
+              <button class="option-card active" data-quiz-package="full" type="button">
+                <strong>Полный проект</strong>
+                <span>3D-визуализация, все чертежи и смета · 6 500 ₽ / м²</span>
+              </button>
+              <button class="option-card" data-quiz-package="turnkey" type="button">
+                <strong>С авторским надзором</strong>
+                <span>Полный цикл + выезды и комплектация · 8 900 ₽ / м²</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="quiz-step" data-step="3">
+            <h3 class="quiz-step-title">Какая палитра ближе вашему объекту?</h3>
+            <div class="quiz-options-grid cols-4">
+              <button class="option-card active" data-quiz-style="chocolate" type="button">
+                <div class="palette-mini">
+                  <i style="background:#3E261D;"></i>
+                  <i style="background:#EAE0D9;"></i>
+                  <i style="background:#FAF9F7;"></i>
+                </div>
+                <strong>Шоколад и фарфор</strong>
+                <span>Орех, матовое какао, светлая штукатурка.</span>
+              </button>
+              <button class="option-card" data-quiz-style="blue" type="button">
+                <div class="palette-mini">
+                  <i style="background:#E7EEF2;"></i>
+                  <i style="background:#8DA2AE;"></i>
+                  <i style="background:#594339;"></i>
+                </div>
+                <strong>Пыльно-голубой</strong>
+                <span>Светлый воздух, лён и тёплое дерево.</span>
+              </button>
+              <button class="option-card" data-quiz-style="blush" type="button">
+                <div class="palette-mini">
+                  <i style="background:#F4E8E5;"></i>
+                  <i style="background:#D8B8B0;"></i>
+                  <i style="background:#3E261D;"></i>
+                </div>
+                <strong>Пудровая пастель</strong>
+                <span>Матовая керамика, латунь и мягкие акценты.</span>
+              </button>
+              <button class="option-card" data-quiz-style="mixed" type="button">
+                <div class="palette-mini">
+                  <i style="background:#331F18;"></i>
+                  <i style="background:#E7EEF2;"></i>
+                  <i style="background:#F4E8E5;"></i>
+                </div>
+                <strong>Авторский микс</strong>
+                <span>Баланс всех фактур бюро под характер дома.</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 4 -->
+          <div class="quiz-step" data-step="4">
+            <h3 class="quiz-step-title">Предварительный расчёт готов</h3>
+            <div class="result-grid">
+              <div class="result-summary">
+                <span class="kicker">Ориентир стоимости проекта</span>
+                <div class="result-price" id="resultPrice">560 000 – 660 000 ₽</div>
+                <p class="result-sub" id="resultTimeline">Срок разработки проекта: около 7–9 недель</p>
+                <div class="result-rows" id="resultRows"></div>
+              </div>
+
+              <form class="lead-form" id="leadForm" novalidate>
+                <div>
+                  <label for="leadName">Ваше имя</label>
+                  <input class="field" id="leadName" type="text" placeholder="Например, Анна" required />
+                </div>
+                <div>
+                  <label for="leadContact">Телефон, Email или Telegram</label>
+                  <input class="field" id="leadContact" type="text" placeholder="+7 (999) 000-00-00 или @username" required />
+                </div>
+                <button class="btn btn-dark" type="submit" style="width:100%;">Получить развёрнутую смету →</button>
+                <span class="mono" style="font-size:10px; color:var(--muted);">
+                  Демо-форма для портфолио: данные остаются в браузере и никуда не отправляются.
+                </span>
+                <div class="form-msg" id="leadMsg"></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="quiz-nav">
+            <button class="btn btn-soft" id="quizPrevBtn" type="button">← Назад</button>
+            <button class="btn btn-dark" id="quizNextBtn" type="button">Далее →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">ФОРМА</div>
+          <div class="footer-copy">Архитектурное бюро © 2026</div>
+        </div>
+
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <a href="#projects">Проекты</a>
+          <a href="#before-after">До / после</a>
+          <a href="#process">Процесс</a>
+          <a href="#estimate">Смета</a>
+        </nav>
+
+        <div class="footer-contacts">
+          <div><a href="mailto:hello@forma-studio.ru">hello@forma-studio.ru</a></div>
+          <div><a href="tel:+74950000000">+7 (495) 000-00-00</a></div>
+          <div>Москва, ул. Сыромятническая, 10</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Концепт для портфолио · Контакты и расчёты демонстрационные</span>
+        <a href="#top" style="color: var(--blush);">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT MODAL -->
+  <div class="overlay" id="projectOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть проект">×</button>
+      <div class="modal-grid" id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const FALLBACK_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
+        '<rect width="800" height="600" fill="#EAE0D9"/>' +
+        '<rect x="30" y="30" width="740" height="540" fill="none" stroke="#BFA89A" stroke-width="2"/>' +
+        '<text x="400" y="295" text-anchor="middle" fill="#3E261D" font-family="Georgia, serif" font-size="36" letter-spacing="4">ФОРМА</text>' +
+        '<text x="400" y="330" text-anchor="middle" fill="#7C665B" font-family="monospace" font-size="13" letter-spacing="3">АРХИТЕКТУРНОЕ БЮРО</text>' +
+        '</svg>'
+      );
+
+      document.querySelectorAll('img').forEach(img => {
+        img.addEventListener('error', function onErr() {
+          if (img.dataset.fallbackApplied) return;
+          img.dataset.fallbackApplied = '1';
+          img.src = FALLBACK_SVG;
+        });
+      });
+
+      const PROJECTS = [
+        {
+          id: 'kitchen-choc',
+          category: 'apartment',
+          typeLabel: 'Квартира',
+          title: 'Кухня в тёмном шоколаде',
+          city: 'Москва',
+          area: 94,
+          year: '2026',
+          duration: '4 месяца',
+          badgeTone: 'cocoa',
+          img: 'https://images.unsplash.com/photo-1772567732996-bc693c4a016c?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+          desc: 'Объединённая кухня-гостиная в доме на Пресне. Высокие матовые фасады цвета горького шоколада уравновешены островом из светлого мрамора и мягкой подсветкой.',
+          materials: [
+            { name: 'Шпон ореха', color: '#4A3126' },
+            { name: 'Светлый мрамор', color: '#ECE8E2' },
+            { name: 'Графитовый металл', color: '#2E2A27' }
+          ]
+        },
+        {
+          id: 'bedroom-blue',
+          category: 'house',
+          typeLabel: 'Загородный дом',
+          title: 'Спальня в пыльно-голубом',
+          city: 'Санкт-Петербург',
+          area: 128,
+          year: '2026',
+          duration: '5 месяцев',
+          badgeTone: 'blue',
+          img: 'https://images.pexels.com/photos/17219738/pexels-photo-17219738/free-photo-of-a-bed-with-a-blue-blanket-and-wooden-headboard.jpeg',
+          desc: 'Светлая хозяйская спальня с утренним солнцем. Тёплая фактура дерева и известковой штукатурки дополнена прохладным пыльно-голубым текстилем.',
+          materials: [
+            { name: 'Пыльно-голубой лён', color: '#C6D4DD' },
+            { name: 'Натуральный дуб', color: '#B38E68' },
+            { name: 'Фарфоровая штукатурка', color: '#F3EFEA' }
+          ]
+        },
+        {
+          id: 'bath-blush',
+          category: 'apartment',
+          typeLabel: 'Квартира',
+          title: 'Ванная в пудровых тонах',
+          city: 'Екатеринбург',
+          area: 68,
+          year: '2025',
+          duration: '3,5 месяца',
+          badgeTone: 'blush',
+          img: 'https://images.pexels.com/photos/19846400/pexels-photo-19846400.jpeg?cs=srgb&dl=pexels-lisa-anna-901356985-19846400.jpg&fm=jpg',
+          desc: 'Спокойная ванная комната с вертикальной пудровой плиткой, двойной раковиной из белого камня и тёплой бронзовой сантехникой.',
+          materials: [
+            { name: 'Пудровая керамика', color: '#E3C3BD' },
+            { name: 'Тёплая бронза', color: '#8A6F5A' },
+            { name: 'Белый терраццо', color: '#F5F3F0' }
+          ]
+        },
+        {
+          id: 'dining-cocoa',
+          category: 'house',
+          typeLabel: 'Загородный дом',
+          title: 'Обеденный зал «Какао»',
+          city: 'Москва',
+          area: 165,
+          year: '2026',
+          duration: '6 месяцев',
+          badgeTone: 'cocoa',
+          img: 'https://images.pexels.com/photos/3356416/pexels-photo-3356416.jpeg',
+          desc: 'Парадная столовая с рифлёными панелями из тёмного ореха, круглым столом и тёплым сценарным светом для вечерних ужинов.',
+          materials: [
+            { name: 'Рифлёный орех', color: '#4B3227' },
+            { name: 'Велюр какао', color: '#9D8C82' },
+            { name: 'Копчёное стекло', color: '#2F2520' }
+          ]
+        },
+        {
+          id: 'office-line',
+          category: 'office',
+          typeLabel: 'Офис',
+          title: 'Кабинет бюро «Линия»',
+          city: 'Санкт-Петербург',
+          area: 82,
+          year: '2025',
+          duration: '3 месяца',
+          badgeTone: 'blue',
+          img: 'https://images.pexels.com/photos/34549322/pexels-photo-34549322/free-photo-of-modern-minimalist-home-office-interior-design.jpeg?auto=compress&w=1260&h=750&dpr=1',
+          desc: 'Тихое рабочее пространство с глубокими стеллажами в цвете тёмного шоколада, массивом ореха и мягким рассеянным светом через тонкий тюль.',
+          materials: [
+            { name: 'Тёмный орех', color: '#3E2920' },
+            { name: 'Камень с прожилками', color: '#DDD3CA' },
+            { name: 'Молочный текстиль', color: '#F6F4F1' }
+          ]
+        },
+        {
+          id: 'lounge-espresso',
+          category: 'office',
+          typeLabel: 'Офис',
+          title: 'Лаунж-зона «Эспрессо»',
+          city: 'Казань',
+          area: 110,
+          year: '2026',
+          duration: '4 месяца',
+          badgeTone: 'blush',
+          img: 'https://images.pexels.com/photos/15602701/pexels-photo-15602701.jpeg?cs=srgb&dl=pexels-fromtugce-15602701.jpg&fm=jpg',
+          desc: 'Зона встреч и переговоров с шоколадной кожей, контрастной матовой колонной и деревянным потолочным рельефом.',
+          materials: [
+            { name: 'Кожа эспрессо', color: '#5A3122' },
+            { name: 'Матовый графит', color: '#2E2B2A' },
+            { name: 'Тёплый шпон', color: '#8F6243' }
+          ]
+        }
+      ];
+
+      function showToast(text) {
+        const el = document.getElementById('toast');
+        el.textContent = text;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      /* PROJECTS RENDER + FILTER */
+      const projectsGrid = document.getElementById('projectsGrid');
+      let currentFilter = 'all';
+
+      function renderProjects() {
+        const list = currentFilter === 'all'
+          ? PROJECTS
+          : PROJECTS.filter(p => p.category === currentFilter);
+
+        projectsGrid.innerHTML = list.map(p => `
+          <article class="project-card" data-project-id="${p.id}" tabindex="0" role="button" aria-label="Открыть проект ${p.title}">
+            <div class="project-media-wrap">
+              <div class="project-media">
+                <img src="${p.img}" alt="${p.title}" loading="lazy" />
+              </div>
+            </div>
+            <div class="project-info">
+              <div class="project-text">
+                <h3 class="project-title">${p.title}</h3>
+                <div class="project-city">${p.city}</div>
+              </div>
+              <span class="area-badge ${p.badgeTone}">${p.area} М²</span>
+            </div>
+          </article>
+        `).join('');
+
+        projectsGrid.querySelectorAll('img').forEach(img => {
+          img.addEventListener('error', function onErr() {
+            if (img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = '1';
+            img.src = FALLBACK_SVG;
+          });
+        });
+      }
+
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.dataset.filter;
+          renderProjects();
+        });
+      });
+
+      /* PROJECT MODAL */
+      const projectOverlay = document.getElementById('projectOverlay');
+      const modalContent = document.getElementById('modalContent');
+
+      function openProjectModal(projectId) {
+        const p = PROJECTS.find(item => item.id === projectId);
+        if (!p) return;
+
+        modalContent.innerHTML = `
+          <div class="modal-photo">
+            <img src="${p.img}" alt="${p.title}" />
+          </div>
+          <div class="modal-info">
+            <span class="kicker">${p.typeLabel} · ${p.city}</span>
+            <h3 class="serif" id="modalTitle" style="font-size: clamp(26px, 3vw, 34px); line-height: 1.05; color: var(--chocolate-deep);">${p.title}</h3>
+            <p style="font-size: 14px; line-height: 1.65; color: var(--espresso);">${p.desc}</p>
+
+            <div class="modal-specs">
+              <div class="modal-spec">
+                <span>Площадь</span>
+                <strong>${p.area} м²</strong>
+              </div>
+              <div class="modal-spec">
+                <span>Реализация</span>
+                <strong>${p.duration}</strong>
+              </div>
+              <div class="modal-spec">
+                <span>Год сдачи</span>
+                <strong>${p.year}</strong>
+              </div>
+              <div class="modal-spec">
+                <span>Город</span>
+                <strong>${p.city}</strong>
+              </div>
+            </div>
+
+            <div>
+              <div class="kicker" style="margin-bottom: 10px;">Палитра материалов</div>
+              <div class="materials-row">
+                ${p.materials.map(m => `
+                  <span class="mat-chip"><i style="background:${m.color};"></i>${m.name}</span>
+                `).join('')}
+              </div>
+            </div>
+
+            <button class="btn btn-dark" type="button" id="modalCalcBtn" style="margin-top: auto; width: 100%;">Рассчитать похожий проект →</button>
+          </div>
+        `;
+
+        modalContent.querySelectorAll('img').forEach(img => {
+          img.addEventListener('error', function () {
+            if (img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = '1';
+            img.src = FALLBACK_SVG;
+          });
+        });
+
+        document.getElementById('modalCalcBtn').addEventListener('click', () => {
+          closeProjectModal();
+          setQuizType(p.category);
+          setAreaValue(p.area);
+          openQuiz(2);
+          document.getElementById('estimate').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        projectOverlay.classList.add('open');
+        projectOverlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('no-scroll');
+      }
+
+      function closeProjectModal() {
+        projectOverlay.classList.remove('open');
+        projectOverlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('no-scroll');
+      }
+
+      projectsGrid.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-project-id]');
+        if (card) openProjectModal(card.dataset.projectId);
+      });
+
+      projectsGrid.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const card = e.target.closest('[data-project-id]');
+          if (card) {
+            e.preventDefault();
+            openProjectModal(card.dataset.projectId);
+          }
+        }
+      });
+
+      document.getElementById('modalClose').addEventListener('click', closeProjectModal);
+      projectOverlay.addEventListener('click', (e) => {
+        if (e.target === projectOverlay) closeProjectModal();
+      });
+
+      /* BEFORE / AFTER SLIDER */
+      const baRange = document.getElementById('baRange');
+      const baAfterLayer = document.getElementById('baAfterLayer');
+      const baDivider = document.getElementById('baDivider');
+      const baHandle = document.getElementById('baHandle');
+      const baPresets = document.querySelectorAll('.ba-preset');
+
+      function setSplit(val) {
+        const pct = Math.min(100, Math.max(0, Number(val)));
+        baRange.value = String(pct);
+        baAfterLayer.style.clipPath = `inset(0 0 0 ${pct}%)`;
+        baDivider.style.left = pct + '%';
+        baHandle.style.left = pct + '%';
+
+        baPresets.forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.pos) === pct);
+        });
+      }
+
+      baRange.addEventListener('input', () => setSplit(baRange.value));
+      baPresets.forEach(btn => {
+        btn.addEventListener('click', () => setSplit(Number(btn.dataset.pos)));
+      });
+      setSplit(50);
+
+      /* ESTIMATE QUIZ */
+      const TYPE_META = {
+        apartment: { label: 'Квартира', mult: 1.0 },
+        house: { label: 'Загородный дом', mult: 1.12 },
+        office: { label: 'Офис / студия', mult: 1.18 }
+      };
+
+      const PACKAGE_META = {
+        base: { label: 'Базовый проект', rate: 4200, weeksBase: 4 },
+        full: { label: 'Полный проект', rate: 6500, weeksBase: 6 },
+        turnkey: { label: 'С авторским надзором', rate: 8900, weeksBase: 8 }
+      };
+
+      const STYLE_META = {
+        chocolate: 'Шоколад и фарфор',
+        blue: 'Пыльно-голубой минимализм',
+        blush: 'Пудровая пастель',
+        mixed: 'Авторский микс'
+      };
+
+      const quizState = {
+        step: 1,
+        type: 'apartment',
+        area: 94,
+        pkg: 'full',
+        style: 'chocolate'
+      };
+
+      const quizPanel = document.getElementById('quizPanel');
+      const quizStepCounter = document.getElementById('quizStepCounter');
+      const quizPrevBtn = document.getElementById('quizPrevBtn');
+      const quizNextBtn = document.getElementById('quizNextBtn');
+      const areaRange = document.getElementById('areaRange');
+      const areaInput = document.getElementById('areaInput');
+
+      function formatRub(num) {
+        return Math.round(num / 1000) * 1000;
+      }
+
+      function renderCurrency(num) {
+        return formatRub(num).toLocaleString('ru-RU') + ' ₽';
+      }
+
+      function setQuizType(type) {
+        if (!TYPE_META[type]) return;
+        quizState.type = type;
+        document.querySelectorAll('[data-quick-type]').forEach(b => {
+          b.classList.toggle('active', b.dataset.quickType === type);
+        });
+        document.querySelectorAll('[data-quiz-type]').forEach(b => {
+          b.classList.toggle('active', b.dataset.quizType === type);
+        });
+        updateResult();
+      }
+
+      function setAreaValue(raw) {
+        const clamped = Math.min(350, Math.max(30, Math.round(Number(raw) || 94)));
+        quizState.area = clamped;
+        areaRange.value = String(clamped);
+        areaInput.value = String(clamped);
+        updateResult();
+      }
+
+      function updateResult() {
+        const typeInfo = TYPE_META[quizState.type];
+        const pkgInfo = PACKAGE_META[quizState.pkg];
+        const base = quizState.area * pkgInfo.rate * typeInfo.mult;
+        const low = base * 0.92;
+        const high = base * 1.08;
+        const extraWeeks = Math.floor(quizState.area / 65);
+        const wMin = pkgInfo.weeksBase + extraWeeks;
+        const wMax = wMin + 2;
+
+        document.getElementById('resultPrice').textContent =
+          `${renderCurrency(low)} – ${renderCurrency(high)}`;
+        document.getElementById('resultTimeline').textContent =
+          `Ориентировочный срок разработки: ${wMin}–${wMax} недель`;
+
+        document.getElementById('resultRows').innerHTML = `
+          <div class="result-row"><span>Объект</span><strong>${typeInfo.label}</strong></div>
+          <div class="result-row"><span>Площадь</span><strong>${quizState.area} м²</strong></div>
+          <div class="result-row"><span>Формат</span><strong>${pkgInfo.label}</strong></div>
+          <div class="result-row"><span>Палитра</span><strong>${STYLE_META[quizState.style]}</strong></div>
+        `;
+      }
+
+      function renderQuizStep() {
+        quizStepCounter.textContent = `Шаг ${quizState.step} из 4`;
+        document.querySelectorAll('.quiz-step').forEach(el => {
+          el.classList.toggle('active', Number(el.dataset.step) === quizState.step);
+        });
+        document.querySelectorAll('.quiz-dot').forEach(dot => {
+          const n = Number(dot.dataset.dot);
+          dot.classList.toggle('active', n === quizState.step);
+          dot.classList.toggle('done', n < quizState.step);
+        });
+        quizPrevBtn.style.visibility = quizState.step === 1 ? 'hidden' : 'visible';
+        quizNextBtn.textContent = quizState.step === 4 ? 'Пересчитать заново' : 'Далее →';
+        updateResult();
+      }
+
+      function openQuiz(startStep) {
+        quizPanel.classList.add('open');
+        if (startStep) quizState.step = startStep;
+        renderQuizStep();
+      }
+
+      document.querySelectorAll('[data-quick-type]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setQuizType(btn.dataset.quickType);
+          openQuiz(1);
+        });
+      });
+
+      document.querySelectorAll('[data-quiz-type]').forEach(btn => {
+        btn.addEventListener('click', () => setQuizType(btn.dataset.quizType));
+      });
+
+      document.querySelectorAll('[data-quiz-package]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          quizState.pkg = btn.dataset.quizPackage;
+          document.querySelectorAll('[data-quiz-package]').forEach(b => {
+            b.classList.toggle('active', b === btn);
+          });
+          updateResult();
+        });
+      });
+
+      document.querySelectorAll('[data-quiz-style]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          quizState.style = btn.dataset.quizStyle;
+          document.querySelectorAll('[data-quiz-style]').forEach(b => {
+            b.classList.toggle('active', b === btn);
+          });
+          updateResult();
+        });
+      });
+
+      areaRange.addEventListener('input', () => setAreaValue(areaRange.value));
+      areaInput.addEventListener('change', () => setAreaValue(areaInput.value));
+      areaInput.addEventListener('blur', () => setAreaValue(areaInput.value));
+
+      document.getElementById('startQuizBtn').addEventListener('click', () => {
+        openQuiz(quizPanel.classList.contains('open') ? quizState.step : 2);
+      });
+
+      document.getElementById('heroEstimateBtn').addEventListener('click', () => {
+        openQuiz(1);
+        document.getElementById('estimate').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('headerEstimateBtn').addEventListener('click', () => {
+        openQuiz(1);
+      });
+
+      quizPrevBtn.addEventListener('click', () => {
+        if (quizState.step > 1) {
+          quizState.step -= 1;
+          renderQuizStep();
+        }
+      });
+
+      quizNextBtn.addEventListener('click', () => {
+        if (quizState.step < 4) {
+          quizState.step += 1;
+          renderQuizStep();
+        } else {
+          quizState.step = 1;
+          document.getElementById('leadMsg').classList.remove('show', 'error');
+          renderQuizStep();
+        }
+      });
+
+      /* LEAD FORM */
+      document.getElementById('leadForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('leadName').value.trim();
+        const contact = document.getElementById('leadContact').value.trim();
+        const msg = document.getElementById('leadMsg');
+
+        if (name.length < 2 || contact.length < 5) {
+          msg.textContent = 'Укажите имя и корректный контакт (телефон, email или @username).';
+          msg.classList.add('show', 'error');
+          return;
+        }
+
+        msg.classList.remove('error');
+        msg.textContent = `Спасибо, ${name}! Демо-заявка для ${TYPE_META[quizState.type].label.toLowerCase()} (${quizState.area} м²) сохранена локально.`;
+        msg.classList.add('show');
+        showToast('Заявка принята (демо-режим)');
+        document.getElementById('leadForm').reset();
+      });
+
+      /* MOBILE MENU */
+      const burgerBtn = document.getElementById('burgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      burgerBtn.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        burgerBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ESC */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && projectOverlay.classList.contains('open')) {
+          closeProjectModal();
+        }
+      });
+
+      renderProjects();
+      renderQuizStep();
+    })();
+  </script>
+</body>
+</html>
