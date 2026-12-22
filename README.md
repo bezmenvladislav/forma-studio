@@ -4,13 +4,12 @@
 
 🔗 **Демо:** [https://bezmenvladislav.github.io/forma-studio/](https://bezmenvladislav.github.io/forma-studio/)
 
-<!-- Когда добавишь screenshots/desktop.png и screenshots/mobile.png, убери эту строку и закрывающий комментарий:
+
 ## Скриншоты
 
 | Десктоп | Мобильная версия |
 | :---: | :---: |
 | <img src="screenshots/desktop.png" alt="Десктопная версия ФОРМА" width="620"> | <img src="screenshots/mobile.png" alt="Мобильная версия ФОРМА" width="210"> |
--->
 
 ## Что реализовано
 
